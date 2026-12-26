@@ -5,56 +5,51 @@ const services = [
   {
     icon: Film,
     title: 'AI Video Editing',
-    text: 'Polished edits that combine AI-generated footage with precise cuts, color and motion.',
+    description: 'Clean, well-paced edits that blend AI-generated visuals with traditional editing craft.',
   },
   {
     icon: Smartphone,
     title: 'YouTube Shorts & Reels',
-    text: 'Vertical videos with strong hooks, captions and pacing built for the scroll.',
+    description: 'Vertical videos built to hook viewers in the first second and keep them watching.',
   },
   {
     icon: Clapperboard,
-    title: 'Cinematic AI Storytelling',
-    text: 'Narrative videos from script to screen, with scenes crafted around the story.',
+    title: 'Cinematic Storytelling',
+    description: 'Narrative-driven videos with mood, rhythm and a clear beginning, middle and end.',
   },
   {
     icon: Megaphone,
     title: 'AI Promotional Videos',
-    text: 'Product and brand promos that look premium without a traditional shoot.',
+    description: 'Short promos for products, launches and brands, shaped around one clear message.',
   },
   {
     icon: Mic,
     title: 'AI Voiceovers',
-    text: 'Natural narration and character voices, mixed cleanly with music and effects.',
+    description: 'Natural-sounding narration matched to the tone and timing of your video.',
   },
   {
     icon: Share2,
-    title: 'Social Media Video Production',
-    text: 'Consistent, on-brand video content tailored to each platform you publish on.',
+    title: 'Social Media Content',
+    description: 'Consistent, platform-ready videos and visuals for your social channels.',
   },
 ]
 
 export function Services() {
   return (
-    <section id="services" className="relative border-y border-border bg-card/30 py-24 md:py-32">
+    <section id="services" className="border-b border-border py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
         <SectionHeading
-          eyebrow="Services"
-          title="Everything your story needs to reach the screen."
-          description="From a single short to a full narrative piece, each service can stand alone or combine into one end-to-end production."
+          label="What I Do"
+          title="How I Can Help."
+          description="Whether it's a single short or an ongoing series, here's where I can contribute."
         />
-
-        <ul className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <li key={s.title} className="bg-background">
-              <Reveal delay={i * 0.06} className="h-full">
-                <article className="group relative h-full p-8 transition-colors hover:bg-card md:p-10">
-                  <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-card text-primary transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                    <s.icon className="size-5" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-8 font-display text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{s.text}</p>
-                </article>
+        <ul className="mt-14 grid border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((service, i) => (
+            <li key={service.title} className="border-b border-border sm:odd:border-r lg:border-r lg:[&:nth-child(3n)]:border-r-0">
+              <Reveal delay={(i % 3) * 0.05} className="flex h-full flex-col gap-4 p-6 md:p-8">
+                <service.icon className="size-6 text-primary" aria-hidden="true" />
+                <h3 className="text-lg font-semibold">{service.title}</h3>
+                <p className="leading-relaxed text-muted-foreground text-pretty">{service.description}</p>
               </Reveal>
             </li>
           ))}

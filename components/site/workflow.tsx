@@ -1,41 +1,49 @@
-import { FileText, ImagePlus, Rocket, SlidersHorizontal } from 'lucide-react'
 import { Reveal, SectionHeading } from './reveal'
 
 const steps = [
-  { icon: FileText, title: 'Idea & Script', text: 'We shape the concept, tone and script so the story has a clear direction.' },
-  { icon: ImagePlus, title: 'AI Visuals', text: 'Scenes, characters and worlds are generated and refined to match the vision.' },
-  { icon: SlidersHorizontal, title: 'Editing & Sound', text: 'Cuts, color, music, voice and effects bring every frame to life.' },
-  { icon: Rocket, title: 'Final Delivery', text: 'You receive export-ready files, formatted for every platform you need.' },
+  {
+    title: 'Understanding the Idea',
+    description: 'We talk through your goal, audience and the feeling the video should leave behind.',
+  },
+  {
+    title: 'Script & Visual Planning',
+    description: 'I shape the story, write or refine the script and plan the visuals scene by scene.',
+  },
+  {
+    title: 'Editing & Sound Design',
+    description: 'Footage, AI visuals, voice and music come together with careful pacing.',
+  },
+  {
+    title: 'Final Video Delivery',
+    description: 'You review, I refine, and the final video is delivered in the formats you need.',
+  },
 ]
 
 export function Workflow() {
   return (
-    <section id="workflow" className="relative border-y border-border bg-card/30 py-24 md:py-32">
+    <section id="process" className="border-b border-border py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <SectionHeading eyebrow="Workflow" title="From a spark of an idea to the final cut." />
+        <SectionHeading label="My Process" title="From Idea To Final Frame." />
 
-        <div className="relative mt-16">
-        <div
-          className="absolute left-6 top-6 bottom-6 w-px bg-gradient-to-b from-primary via-primary/40 to-transparent md:left-6 md:right-6 md:top-6 md:bottom-auto md:h-px md:w-auto md:bg-gradient-to-r"
-          aria-hidden="true"
-        />
-        <ol className="relative grid gap-10 md:grid-cols-4 md:gap-6">
+        <ol className="relative mt-14 flex flex-col gap-10 md:mt-16 lg:flex-row lg:gap-8">
+          <span
+            className="absolute bottom-2 left-[5px] top-2 w-px bg-border lg:bottom-auto lg:left-0 lg:right-0 lg:top-[5px] lg:h-px lg:w-auto"
+            aria-hidden="true"
+          />
           {steps.map((step, i) => (
-            <li key={step.title} className="relative">
-              <Reveal delay={i * 0.12} className="flex gap-5 md:flex-col">
-                <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full border border-primary bg-background text-primary">
-                  <step.icon className="size-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.25em] text-muted-foreground">Step {i + 1}</p>
-                  <h3 className="mt-2 font-display text-xl font-semibold">{step.title}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{step.text}</p>
-                </div>
+            <li key={step.title} className="relative flex-1 pl-10 lg:pl-0 lg:pt-12">
+              <span
+                className="absolute left-0 top-1.5 size-[11px] rounded-full border-2 border-primary bg-background lg:top-0"
+                aria-hidden="true"
+              />
+              <Reveal delay={i * 0.08}>
+                <p className="font-mono text-sm text-primary">{String(i + 1).padStart(2, '0')}</p>
+                <h3 className="mt-3 text-xl font-semibold">{step.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted-foreground text-pretty">{step.description}</p>
               </Reveal>
             </li>
           ))}
         </ol>
-        </div>
       </div>
     </section>
   )

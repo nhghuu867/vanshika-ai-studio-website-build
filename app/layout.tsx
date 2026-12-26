@@ -1,39 +1,41 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Sora } from 'next/font/google'
+import { Geist_Mono, Manrope } from 'next/font/google'
 import { siteConfig } from '@/lib/site'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
-const sora = Sora({ subsets: ['latin'], variable: '--font-sora' })
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
+
+const title = `${siteConfig.name} — ${siteConfig.title}`
 
 export const metadata: Metadata = {
   title: {
-    default: `${siteConfig.name} — AI Video Editor & Cinematic Storyteller`,
+    default: title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
+    'freelance video editor',
     'AI video editor',
-    'AI storytelling',
-    'cinematic video editing',
+    'creative storyteller',
+    'cinematic storytelling',
     'YouTube Shorts editor',
     'AI promotional videos',
     'AI voiceovers',
-    'freelance video editor',
   ],
-  authors: [{ name: 'Vanshika Tyagi' }],
+  authors: [{ name: 'Vanshika' }],
   openGraph: {
-    title: siteConfig.name,
+    title,
     description: siteConfig.description,
     type: 'website',
-    images: ['/images/hero.png'],
+    images: ['/images/featured.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteConfig.name,
+    title,
     description: siteConfig.description,
-    images: ['/images/hero.png'],
+    images: ['/images/featured.png'],
   },
   generator: 'v0.app',
   icons: {
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'dark',
-  themeColor: '#080808',
+  themeColor: '#0B0B0B',
 }
 
 export default function RootLayout({
@@ -57,7 +59,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${sora.variable} bg-background`}>
+    <html lang="en" className={`${manrope.variable} ${geistMono.variable} bg-background`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

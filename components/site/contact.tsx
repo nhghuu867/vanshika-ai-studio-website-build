@@ -1,70 +1,49 @@
-import { ArrowUpRight, Mail, MonitorPlay } from 'lucide-react'
+import { ArrowDown, Mail } from 'lucide-react'
 import { siteConfig } from '@/lib/site'
 import { InquiryForm } from './inquiry-form'
 import { Reveal } from './reveal'
 
 export function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden py-24 md:py-32">
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[60%] bg-[radial-gradient(ellipse_at_bottom,rgb(255_107_53/0.16),transparent_65%)]"
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <Reveal>
-            <p className="mb-4 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.3em] text-primary">
-              <span className="h-px w-8 bg-primary" aria-hidden="true" />
-              Contact
-            </p>
-            <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-balance md:text-6xl">
-              {"Let's Create Something "}
-              <span className="text-primary text-glow">Extraordinary.</span>
-            </h2>
-            <p className="mt-6 max-w-lg leading-relaxed text-muted-foreground text-pretty md:text-lg">
-              Have a story, a product or a channel that needs cinematic video? Share a few details and I&apos;ll get
-              back to you.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.1} className="mt-10 flex flex-col gap-4">
+    <section id="contact" className="py-24 md:py-32">
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12 lg:gap-12">
+        <Reveal className="lg:col-span-5">
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <span className="text-primary">/</span> Contact
+          </p>
+          <h2 className="text-4xl font-semibold leading-tight tracking-tight text-balance md:text-6xl">
+            Have Something in <span className="text-primary">Mind?</span>
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground text-pretty">
+            {
+              "Whether you need a creative video editor, engaging short-form content or cinematic storytelling, I'd love to hear about your project."
+            }
+          </p>
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="mt-10 block w-fit text-xl font-semibold underline decoration-border underline-offset-8 transition-colors hover:decoration-primary md:text-2xl"
+          >
+            {siteConfig.email}
+          </a>
+          <div className="mt-10 flex flex-wrap gap-3">
             <a
               href={siteConfig.mailto}
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90"
             >
-              <span className="flex items-center gap-4">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                  <Mail className="size-5" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-sm text-muted-foreground">Email me directly</span>
-                  <span className="block font-display font-semibold break-all">{siteConfig.email}</span>
-                </span>
-              </span>
-              <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
+              <Mail className="size-4" aria-hidden="true" />
+              Email Me Directly
             </a>
             <a
-              href={siteConfig.youtube}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/60"
+              href="#inquiry"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 font-semibold transition-colors hover:border-foreground/40"
             >
-              <span className="flex items-center gap-4">
-                <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-background text-primary">
-                  <MonitorPlay className="size-5" aria-hidden="true" />
-                </span>
-                <span>
-                  <span className="block text-sm text-muted-foreground">Watch on YouTube</span>
-                  <span className="block font-display font-semibold">{siteConfig.youtubeHandle}</span>
-                </span>
-              </span>
-              <ArrowUpRight className="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
-              <span className="sr-only">(opens in a new tab)</span>
+              Send Project Inquiry
+              <ArrowDown className="size-4" aria-hidden="true" />
             </a>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
 
-        <Reveal delay={0.15}>
+        <Reveal delay={0.1} className="lg:col-span-7">
           <InquiryForm />
         </Reveal>
       </div>
